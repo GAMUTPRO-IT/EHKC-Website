@@ -265,14 +265,42 @@ footer{background:var(--teal-900);color:rgba(255,255,255,.5)}
   "provider": {
     "@type": "Organization",
     "name": "Amitabha Foundation Elder Home",
-    "url": "https://eldercare.amitabhafoundation.my/"
+    "url": "https://eldercare.amitabhafoundation.my/",
+    "@id": "https://eldercare.amitabhafoundation.my/#organization",
+    "parentOrganization": {
+      "@type": "Organization",
+      "@id": "https://amitabhafoundation.my/#organization",
+      "name": "Amitabha Foundation",
+      "url": "https://amitabhafoundation.my/",
+      "sameAs": [
+        "https://en.amitabhamalaysia.org/"
+      ],
+      "parentOrganization": {
+        "@type": "Organization",
+        "@id": "https://ashokagroup.my/#amitabha-group",
+        "name": "Amitabha Group"
+      },
+      "subOrganization": [
+        {
+          "@id": "https://childrenhome.amitabhafoundation.my/#organization"
+        },
+        {
+          "@id": "https://eldercare.amitabhafoundation.my/#organization"
+        }
+      ]
+    }
   },
   "areaServed": {
     "@type": "City",
     "name": "Kuala Lumpur",
     "addressCountry": "MY"
   },
-  "serviceType": ["Elder Care", "Financial Assistance", "Home Placement", "24/7 Residential Care"],
+  "serviceType": [
+    "Elder Care",
+    "Financial Assistance",
+    "Home Placement",
+    "24/7 Residential Care"
+  ],
   "description": "Comprehensive elder care services including 24/7 residential care, financial assistance for seniors, and collaborative home placement in Kuala Lumpur.",
   "url": "https://eldercare.amitabhafoundation.my/services"
 }

@@ -304,9 +304,29 @@ textarea.form-control{resize:vertical;min-height:90px}
     "postalCode": "58200",
     "addressCountry": "MY"
   },
-  "sameAs": [
-    "https://amitabhafoundation.my/"
-  ]
+  "@id": "https://eldercare.amitabhafoundation.my/#organization",
+  "parentOrganization": {
+    "@type": "Organization",
+    "@id": "https://amitabhafoundation.my/#organization",
+    "name": "Amitabha Foundation",
+    "url": "https://amitabhafoundation.my/",
+    "sameAs": [
+      "https://en.amitabhamalaysia.org/"
+    ],
+    "parentOrganization": {
+      "@type": "Organization",
+      "@id": "https://ashokagroup.my/#amitabha-group",
+      "name": "Amitabha Group"
+    },
+    "subOrganization": [
+      {
+        "@id": "https://childrenhome.amitabhafoundation.my/#organization"
+      },
+      {
+        "@id": "https://eldercare.amitabhafoundation.my/#organization"
+      }
+    ]
+  }
 }
 </script>
 </head>

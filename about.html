@@ -283,14 +283,30 @@ footer{background:var(--teal-900);color:rgba(255,255,255,.5)}
     },
     "description": "Amitabha Foundation Elder Home is an elder care programme run by Amitabha Foundation, part of the Amitabha Group. Since 2000, the home on Old Klang Road in Kuala Lumpur has provided residents with daily meals, round-the-clock care and spiritual support.",
     "parentOrganization": {
-      "@type": "NGO",
+      "@type": "Organization",
       "name": "Amitabha Foundation",
       "legalName": "Amitabha Foundation",
       "parentOrganization": {
         "@type": "Organization",
+        "@id": "https://ashokagroup.my/#amitabha-group",
         "name": "Amitabha Group"
-      }
-    }
+      },
+      "@id": "https://amitabhafoundation.my/#organization",
+      "url": "https://amitabhafoundation.my/",
+      "sameAs": [
+        "https://en.amitabhamalaysia.org/"
+      ],
+      "subOrganization": [
+        {
+          "@id": "https://childrenhome.amitabhafoundation.my/#organization"
+        },
+        {
+          "@id": "https://eldercare.amitabhafoundation.my/#organization"
+        }
+      ]
+    },
+    "@id": "https://eldercare.amitabhafoundation.my/#organization",
+    "url": "https://eldercare.amitabhafoundation.my/"
   }
 }
 </script>
@@ -551,3 +567,4 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el=>aosObs.observe(el));
 <script src="animations.js?v=20261009"></script>
 </body>
 </html>
+
