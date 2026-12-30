@@ -1648,7 +1648,6 @@ html:lang(zh) .eh-mark [lang=en],html:not(:lang(zh)) .eh-mark [lang=zh]{display:
     <div class="hdr-r">
       <div class="language"><button type="button" class="current-language" aria-expanded="false" aria-label="Language"><i class="fa fa-globe"></i><span class="en">EN</span><span class="cn">ZH</span> <i class="fa fa-chevron-down"></i></button><div hidden><button type="button" lang="en">English</button><button type="button" lang="zh">中文</button></div></div><a class="join btn" href="index-draft.html?topic=Volunteer#contact"><i class="fa fa-handshake-angle"></i><span class="en">Volunteer</span><span class="cn">志愿服务</span></a>
       <a href="index-draft.html?topic=Seek%20help#contact" class="btn btn-seek"><i class="fa fa-hand-holding-heart"></i> <span data-i18n="nav.seekHelp">Seek Help</span></a>
-      <div id="nav-auth"></div>
       <a href="https://m.amitabhafoundation.my/en/donation" class="btn btn-donate" style="background:#ab1a1f;color:#fff;border-radius:999px;padding:.62rem 1.15rem;animation:donateGlow 2.5s ease-in-out infinite" target="_blank" rel="noopener"><img src="v1-image-04-draft.png" class="donate-img" alt=""> <span data-i18n="nav.donate">Donate</span></a>
       <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
@@ -1865,7 +1864,6 @@ new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!document.fullscreenEleme
   </div>
   <div class="eh-marks"><div class="eh-mark" style="--metal:#ffd07e"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 23 24 7l19 16M10 20v21h28V20M24 34c-15-9-5-17 0-11 5-6 15 2 0 11Z"/></svg><div lang="en"><b>Established in 2000</b><small>Old Klang Road, Kuala Lumpur</small></div><div lang="zh"><b>创立于2000年</b><small>吉隆坡旧巴生路</small></div></div><div class="eh-mark" style="--metal:#eda875"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 41H8V5h21l9 9v8M28 5v11h10M15 19h6m-6 7h6"/><circle cx="34" cy="34" r="10"/><path d="m29 34 3 3 6-6"/></svg><div lang="en"><b>Tax Exemption</b><small>For qualifying monetary donations</small></div><div lang="zh"><b>捐款免税</b><small>仅限符合条件的现金捐款</small></div></div><div class="eh-mark" style="--metal:#ffd07e"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M24 12v12l9 5M24 39v-1M10 24h1m26 0h1"/></svg><div lang="en"><b>24/7 Elder Care</b><small>Day and night, every day</small></div><div lang="zh"><b>全天候长者照护</b><small>日夜守护，全年无休</small></div></div></div><div class="foot-bot">
     <p data-i18n="foot.copyright">© 2026 Amitabha Foundation · Elder Care Programme · All rights reserved.</p>
-    <a href="https://eldercare.amitabhafoundation.my/login" data-i18n="foot.staff" style="font-size:15px!important;color:rgba(255,255,255,.28);text-decoration:none">Staff login</a>
   </div>
 </footer>
 
@@ -2070,7 +2068,6 @@ new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!document.fullscreenEleme
     'foot.c3.h4':      '联系方式',
     'foot.c3.hours':   '周一至周日 上午 9 时至下午 5 时',
     'foot.copyright':  '© 2026 阿弥陀佛援助总会 · 老人护理计划 · 版权所有。',
-    'foot.staff':      '员工登录',
 
     /* Float Bar */
     'float.donate': '立即捐款',
@@ -2604,19 +2601,7 @@ function escAttr(s){return String(s||'').replace(/"/g,'&quot;').replace(/'/g,'&#
 
 if (typeof initLang === 'function') initLang();
 
-(async () => {
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) return;
-  const { data: profile } = await sb.from('profiles').select('name,role').eq('id', session.user.id).single();
-  const first = (profile?.name || session.user.email?.split('@')[0] || 'Account').split(' ')[0];
-  if (profile?.role !== 'admin') return;
-  document.body.classList.add('is-admin');
-  const dest = 'admin.html';
-  const authEl = document.getElementById('nav-auth');
-  const mobEl  = document.getElementById('mob-signin');
-  if (authEl) authEl.innerHTML = `<a href="${dest}" class="btn btn-ghost"><i class="fa fa-user"></i> ${first}</a>`;
-  if (mobEl)  { mobEl.href = dest; mobEl.innerHTML = `<i class="fa fa-user"></i> ${first}`; }
-})();
+
 </script>
 <script>/*!
  * animations.js — EHKC Website 3D Parallax & Micro-interactions

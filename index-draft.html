@@ -783,9 +783,6 @@ footer{background:var(--teal-900);color:rgba(255,255,255,.5)}
 .up-preview{margin-top:.8rem;border-radius:8px;overflow:hidden;display:none;max-height:200px;background:#000}
 .up-preview img{width:100%;height:auto;display:block;max-height:200px;object-fit:cover}
 .modal-ft{display:flex;justify-content:flex-end;gap:.7rem;padding:1.2rem 1.8rem;border-top:1px solid var(--line);background:var(--cream)}
-.admin-toggle{position:fixed;bottom:1.5rem;left:1.5rem;z-index:90;width:42px;height:42px;border-radius:50%;background:var(--ink-900);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;opacity:.4;transition:all var(--t);box-shadow:var(--shadow-sm)}
-.admin-toggle:hover{opacity:1;transform:scale(1.08)}
-.admin-toggle.on{background:var(--teal-700);opacity:1}
 
 /* Responsive */
 @media(max-width:1024px){
@@ -2081,7 +2078,6 @@ html:lang(zh) .eh-mark [lang=en],html:not(:lang(zh)) .eh-mark [lang=zh]{display:
     <div class="hdr-r">
       <div class="language"><button type="button" class="current-language" aria-expanded="false" aria-label="Language"><i class="fa fa-globe"></i><span class="en">EN</span><span class="cn">ZH</span> <i class="fa fa-chevron-down"></i></button><div hidden><button type="button" lang="en">English</button><button type="button" lang="zh">中文</button></div></div><a class="join btn" href="index-draft.html?topic=Volunteer#contact"><i class="fa fa-handshake-angle"></i><span class="en">Volunteer</span><span class="cn">志愿服务</span></a>
       <a href="index-draft.html?topic=Seek%20help#contact" class="btn btn-seek"><i class="fa fa-hand-holding-heart"></i> <span data-i18n="nav.seekHelp">Seek Help</span></a>
-      <div id="nav-auth"></div>
       <a href="https://m.amitabhafoundation.my/en/donation" class="btn btn-donate" style="background:#ab1a1f;color:#fff;border-radius:999px;padding:.62rem 1.15rem;animation:donateGlow 2.5s ease-in-out infinite" target="_blank" rel="noopener"><img src="v1-image-04-draft.png" class="donate-img" alt=""> <span data-i18n="nav.donate">Donate</span></a>
       <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
@@ -2263,7 +2259,6 @@ html:lang(zh) .eh-mark [lang=en],html:not(:lang(zh)) .eh-mark [lang=zh]{display:
         <p class="section-p">Updates, announcements, and stories from our residents, staff and volunteers. Want to share your own story? Get in touch.</p>
       </div>
       <div class="news-actions">
-        <button class="btn-newpost ghost" id="adminLogin"><i class="fa fa-lock"></i> Admin</button>
         <button class="btn-newpost" id="newPostBtn" style="display:none"><i class="fa fa-plus"></i> New Post</button>
       </div>
     </div>
@@ -2326,7 +2321,6 @@ html:lang(zh) .eh-mark [lang=en],html:not(:lang(zh)) .eh-mark [lang=zh]{display:
   </div>
 </div>
 
-<button class="admin-toggle" id="adminQuickToggle" title="Toggle admin mode" style="display:none"><i class="fa fa-user-shield"></i></button>
 
 <!-- MINI FAQ -->
 <section class="mini-faq">
@@ -2467,7 +2461,6 @@ html:lang(zh) .eh-mark [lang=en],html:not(:lang(zh)) .eh-mark [lang=zh]{display:
   </div>
   <div class="eh-marks"><div class="eh-mark" style="--metal:#ffd07e"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 23 24 7l19 16M10 20v21h28V20M24 34c-15-9-5-17 0-11 5-6 15 2 0 11Z"/></svg><div lang="en"><b>Established in 2000</b><small>Old Klang Road, Kuala Lumpur</small></div><div lang="zh"><b>创立于2000年</b><small>吉隆坡旧巴生路</small></div></div><div class="eh-mark" style="--metal:#eda875"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 41H8V5h21l9 9v8M28 5v11h10M15 19h6m-6 7h6"/><circle cx="34" cy="34" r="10"/><path d="m29 34 3 3 6-6"/></svg><div lang="en"><b>Tax Exemption</b><small>For qualifying monetary donations</small></div><div lang="zh"><b>捐款免税</b><small>仅限符合条件的现金捐款</small></div></div><div class="eh-mark" style="--metal:#ffd07e"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M24 12v12l9 5M24 39v-1M10 24h1m26 0h1"/></svg><div lang="en"><b>24/7 Elder Care</b><small>Day and night, every day</small></div><div lang="zh"><b>全天候长者照护</b><small>日夜守护，全年无休</small></div></div></div><div class="foot-bot">
     <p data-i18n="foot.copyright">© 2026 Amitabha Foundation · Elder Care Programme · All rights reserved.</p>
-    <a href="https://eldercare.amitabhafoundation.my/login" data-i18n="foot.staff" style="font-size:15px!important;color:rgba(255,255,255,.28);text-decoration:none">Staff login</a>
   </div>
 </footer>
 
@@ -2833,8 +2826,6 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
 /* News / Blog */
 (function(){
   const STORAGE_KEY = 'ehkc_draft_posts';
-  const ADMIN_KEY   = 'ehkc_draft_admin';
-  const ADMIN_PASS  = 'amitabha2025';
 
   const SEED_POSTS = [
     { id:'seed-1', title:'25 years of Amitabha: a quiet milestone', excerpt:'In December we mark a quarter century since opening on Old Klang Road. No grand fanfare planned, just a tea, the residents, and the families who walked the road with us.', content:'', image:'', category:'Story', author:'Editorial team', date:'2025-11-18', seed:true },
@@ -2844,23 +2835,16 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
 
   function load(){ try{ const r = localStorage.getItem(STORAGE_KEY); if (!r) return [...SEED_POSTS]; const p = JSON.parse(r); return Array.isArray(p) && p.length ? p : [...SEED_POSTS]; }catch(e){ return [...SEED_POSTS]; } }
   function save(p){ localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }
-  function isAdmin(){ return localStorage.getItem(ADMIN_KEY) === '1'; }
-  function setAdmin(v){ localStorage.setItem(ADMIN_KEY, v ? '1' : '0'); render(); }
   function fmtDate(s){ const d = new Date(s); return isNaN(d.getTime()) ? s : d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
   function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
   const grid = document.getElementById('newsGrid');
   const newPostBtn = document.getElementById('newPostBtn');
-  const adminLoginBtn = document.getElementById('adminLogin');
-  const adminQuickToggle = document.getElementById('adminQuickToggle');
 
   function render(){
     const posts = load().sort((a,b) => (b.date||'').localeCompare(a.date||''));
-    const admin = isAdmin();
+    const admin = false;
     newPostBtn.style.display = admin ? 'inline-flex' : 'none';
-    adminLoginBtn.innerHTML = admin ? '<i class="fa fa-unlock"></i> Admin: on' : '<i class="fa fa-lock"></i> Admin';
-    adminQuickToggle.style.display = admin ? 'flex' : 'none';
-    adminQuickToggle.classList.toggle('on', admin);
     if (!posts.length){ grid.innerHTML = '<div class="news-empty">No posts yet. Click <b>New Post</b> to publish your first update.</div>'; return; }
     grid.innerHTML = posts.map(p => `
       <article class="news-card ${admin && !p.seed ? 'editable' : ''}" data-id="${p.id}">
@@ -2957,29 +2941,11 @@ document.querySelectorAll('.aos,.aos-l,.aos-r').forEach(el => aosObs.observe(el)
   });
 
   newPostBtn.addEventListener('click', () => openModal(null));
-  adminLoginBtn.addEventListener('click', () => {
-    if (isAdmin()){ if (confirm('Sign out of admin mode?')) setAdmin(false); }
-    else { const pass = prompt('Enter admin passcode:'); if (pass === null) return; if (pass === ADMIN_PASS) setAdmin(true); else alert('Incorrect passcode.'); }
-  });
-  adminQuickToggle.addEventListener('click', () => { if (confirm('Sign out of admin mode?')) setAdmin(false); });
 
   render();
 })();
 
-/* Nav auth state */
-(async () => {
-  const { data: { session } } = await sb.auth.getSession();
-  if (!session) return;
-  const { data: profile } = await sb.from('profiles').select('name,role').eq('id', session.user.id).single();
-  const first = (profile?.name || session.user.email?.split('@')[0] || 'Account').split(' ')[0];
-  if (profile?.role !== 'admin') return;
-  document.body.classList.add('is-admin');
-  const dest = 'admin.html';
-  const authEl = document.getElementById('nav-auth');
-  const mobEl  = document.getElementById('mob-signin');
-  if (authEl) authEl.innerHTML = `<a href="${dest}" class="btn btn-ghost"><i class="fa fa-user"></i> ${first}</a>`;
-  if (mobEl)  { mobEl.href = dest; mobEl.innerHTML = `<i class="fa fa-user"></i> ${first}`; }
-})();
+
 
 function toggleMfaq(card) {
   const panel = card.querySelector('.mfaq-a');
@@ -3772,7 +3738,6 @@ function toggleMfaq(card) {
     'foot.c3.h4':      '联系方式',
     'foot.c3.hours':   '周一至周日 上午 9 时至下午 5 时',
     'foot.copyright':  '© 2026 阿弥陀佛援助总会 · 老人护理计划 · 版权所有。',
-    'foot.staff':      '员工登录',
 
     /* Float Bar */
     'float.donate': '立即捐款',
